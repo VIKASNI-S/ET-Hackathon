@@ -4,6 +4,7 @@ import LandingPage from './components/LandingPage';
 import Login from './components/Login';
 import MainApp from './components/MainApp';
 import TaxWizard from './components/TaxWizard';
+import MoneyHealthScore from './components/MoneyHealthScore';
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -19,6 +20,7 @@ function App() {
         <Route path="/login" element={isLoggedIn ? <Navigate to="/app" /> : <Login onLogin={handleLogin} />} />
         <Route path="/app" element={isLoggedIn ? <MainApp setIsLoggedIn={setIsLoggedIn} /> : <Navigate to="/login" />} />
         <Route path="/tax" element={isLoggedIn ? <TaxWizard /> : <Navigate to="/login" />} />
+        <Route path="/health-score" element={isLoggedIn ? <MoneyHealthScore /> : <Navigate to="/login" />} />
       </Routes>
     </Router>
   );

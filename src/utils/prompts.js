@@ -54,3 +54,36 @@ Respond ONLY with a valid JSON object, no explanation, no markdown, no backticks
   "summary": "The new regime saves you ₹20,000 in tax this year."
 }`;
 }
+
+export function buildHealthScorePrompt(data) {
+  return `You are a certified financial wellness advisor in India.
+
+A user completed a financial health assessment with these results:
+- Emergency Fund: ${data.emergency_fund.answer} → ${data.emergency_fund.points} points out of 20
+- Insurance: ${data.insurance.answer} → ${data.insurance.points} points out of 15
+- Investments: ${data.investments.answer} → ${data.investments.points} points out of 20
+- Debt: ${data.debt.answer} → ${data.debt.points} points out of 15
+- Tax Efficiency: ${data.tax_efficiency.answer} → ${data.tax_efficiency.points} points out of 15
+- Retirement Planning: ${data.retirement.answer} → ${data.retirement.points} points out of 15
+
+Overall score: ${data.total_score} out of 100
+
+For each dimension where they scored less than 70% of max points, 
+give one specific, actionable recommendation in simple language an Indian saver would understand.
+
+Respond ONLY with a valid JSON object, no explanation, no markdown, no backticks:
+
+{
+  "overall_rating": "...",
+  "recommendations": {
+    "emergency_fund": "... or null",
+    "insurance": "... or null",
+    "investments": "... or null",
+    "debt": "... or null",
+    "tax_efficiency": "... or null",
+    "retirement": "... or null"
+  },
+  "top_priority": "...",
+  "encouragement": "..."
+}`;
+}

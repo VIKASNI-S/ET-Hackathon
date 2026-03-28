@@ -294,6 +294,7 @@ function MainApp({ setIsLoggedIn }) {
           <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
             <a className="text-slate-800" href="#planner">FIRE Planner</a>
             <Link to="/tax" className="hover:text-slate-900">Tax Wizard</Link>
+            <Link to="/health-score" className="hover:text-slate-900">Health Score</Link>
           </nav>
 
           <button
